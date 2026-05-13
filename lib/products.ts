@@ -13,6 +13,8 @@ export interface Product {
   sizes?: string[]
   shipping?: string
   slug: string
+  rating?: number
+  reviewCount?: number
 }
 
 const slugify = (value: string) =>
@@ -38,6 +40,8 @@ export const products: Product[] = [
     features: ["Iconic graphic print", "Premium ringspun cotton", "Oversized fit with dropped shoulders", "Durable print quality", "Versatile styling options"],
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     shipping: "Ships within 2-3 business days. Free delivery on orders over ₹3000.",
+    rating: 4.7,
+    reviewCount: 142,
     slug: slugify("Opium Logo Tee"),
   },
   {
@@ -54,6 +58,8 @@ export const products: Product[] = [
     features: ["Limited edition drop", "Soft vintage texture", "Bold graffiti-style print", "Artistic placement", "Sustainable cotton blend"],
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     shipping: "Delivered in 3-4 business days with tracking included.",
+    rating: 4.6,
+    reviewCount: 98,
     slug: slugify("Whole Lotta Red Tee"),
   },
   {
@@ -70,6 +76,8 @@ export const products: Product[] = [
     features: ["High-quality garment dye", "Anime-inspired artwork", "Double-stitched hems", "Premium heavyweight fabric", "Fade-resistant color"],
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     shipping: "Ships within 1-2 business days. Express shipping available.",
+    rating: 4.8,
+    reviewCount: 135,
     slug: slugify("Berserk Guts Tee"),
   },
   {
@@ -86,6 +94,8 @@ export const products: Product[] = [
     features: ["High-resolution print", "Minimal branding", "Comfort stretch", "Breathable fabric", "Modern cut"],
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     shipping: "Standard shipping in 3-5 days. Free returns within 14 days.",
+    rating: 4.5,
+    reviewCount: 84,
     slug: slugify("Berserk Shadow Tee"),
   },
   {
@@ -102,6 +112,8 @@ export const products: Product[] = [
     features: ["Collector-inspired design", "Concert-inspired graphics", "Soft stretch fabric", "Premium combed cotton", "Versatile styling"],
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     shipping: "Delivered in 3-4 business days. Track your order online.",
+    rating: 4.4,
+    reviewCount: 56,
     slug: slugify("Travis Tee"),
   },
   {
@@ -118,6 +130,8 @@ export const products: Product[] = [
     features: ["Concert-inspired graphics", "Soft and durable fabric", "Limited edition aesthetic", "Cotton blend durability", "Premium graphic placement"],
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     shipping: "Ships in 2-3 business days. Local delivery available.",
+    rating: 4.7,
+    reviewCount: 76,
     slug: slugify("Order / Chaos Tee"),
   }
 ]

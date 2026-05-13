@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Check, Plus } from 'lucide-react'
 import { useCart } from '@/hooks/use-cart'
 import type { Product } from '@/lib/products'
+import { ProductReviews } from '@/components/product-reviews'
 
 interface ProductDetailsProps {
   product: Product
@@ -28,10 +29,44 @@ export function ProductDetails({ product, availableSizes }: ProductDetailsProps)
       <div className="mb-8">
         <p className="text-sm uppercase tracking-[0.3em] text-muted-foreground mb-3">{product.category}</p>
         <h1 className="text-4xl lg:text-5xl font-bold text-foreground mb-4">{product.name}</h1>
-        <div className="flex items-baseline gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <span className="text-4xl font-bold text-foreground">₹{product.price}</span>
           <span className="text-sm text-muted-foreground">Inclusive of all taxes</span>
+          {product.rating ? (
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-muted-foreground">
+              <span className="text-foreground font-semibold">{product.rating.toFixed(1)}</span>
+              <span>★</span>
+              <span>({product.reviewCount})</span>
+            </span>
+          ) : null}
         </div>
+      </div>
+
+      {/* Action Buttons */}
+      <div className="flex flex-col gap-3 mb-8">
+        <button
+          onClick={handleAddToCart}
+          disabled={isAdded}
+          className="w-full py-4 px-6 rounded-2xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-all duration-300 disabled:opacity-70 flex items-center justify-center gap-2"
+        >
+          {isAdded ? (
+            <>
+              <Check className="w-5 h-5" />
+              Added to Cart
+            </>
+          ) : (
+            <>
+              <Plus className="w-5 h-5" />
+              Add to Cart
+            </>
+          )}
+        </button>
+        <Link
+          href="/collection"
+          className="w-full py-4 px-6 rounded-2xl bg-white/10 text-foreground font-medium hover:bg-white/15 transition-colors text-center"
+        >
+          Continue Shopping
+        </Link>
       </div>
 
       {/* Description */}
@@ -145,6 +180,9 @@ export function ProductDetails({ product, availableSizes }: ProductDetailsProps)
         >
           Continue Shopping
         </Link>
+      </div>
+      <div className="mt-10">
+        <ProductReviews productSlug={product.slug} />
       </div>
     </div>
   )

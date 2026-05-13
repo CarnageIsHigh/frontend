@@ -28,6 +28,18 @@ export interface TrafficRecord {
   userAgent?: string
 }
 
+const REVIEWS_FILE = path.join(DATA_DIR, "reviews.json")
+
+export interface ReviewRecord {
+  id: string
+  productSlug: string
+  createdAt: string
+  name: string
+  rating: number
+  title: string
+  comment: string
+}
+
 async function ensureDataDir() {
   try {
     await fs.mkdir(DATA_DIR, { recursive: true })
@@ -68,6 +80,16 @@ export async function recordTraffic(record: TrafficRecord) {
   const traffic = await getTraffic()
   traffic.push(record)
   await writeJsonFile(TRAFFIC_FILE, traffic)
+}
+
+export async function getReviews(): Promise<ReviewRecord[]> {
+  return readJsonFile<ReviewRecord[]>(REVIEWS_FILE, [])
+}
+
+export async function saveReview(review: ReviewRecord) {
+  const reviews = await getReviews()
+  reviews.push(review)
+  await writeJsonFile(REVIEWS_FILE, reviews)
 }
 
 export type AnalyticsReport = {

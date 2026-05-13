@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Plus, Check } from "lucide-react"
+import { Plus, Check, Star } from "lucide-react"
 import { useCart } from "@/hooks/use-cart"
 import type { Product } from "@/lib/products"
 
@@ -61,6 +61,13 @@ export function ProductCard({ product, index }: ProductCardProps) {
               </h3>
             </Link>
             <p className="text-sm text-muted-foreground">{product.category}</p>
+            {product.rating ? (
+              <div className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground">
+                <Star className="h-4 w-4 text-yellow-400" />
+                <span>{product.rating.toFixed(1)}</span>
+                <span className="text-foreground/70">({product.reviewCount} reviews)</span>
+              </div>
+            ) : null}
           </div>
           <span className="text-lg font-semibold text-foreground">₹{product.price}</span>
         </div>
